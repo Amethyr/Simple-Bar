@@ -1,0 +1,27 @@
+(defwindow bar
+  :monitor 0
+  :geometry (geometry
+    :x "0%"
+    :y "10px"
+    :width "90%"
+    :height "30px"
+    :anchor "top center")
+  :stacking "fg"
+  :exclusive true
+  :namespace "bar"
+  :wm-ignore false
+  (box :orientation "horizontal"
+       :halign "end"
+       :space-evenly true
+    (systray :orientation "h"
+             :icon-size 12
+             :spacing: 1)
+
+    (label :text "|")
+    (label :text "RAM")
+    (label :text "${round(EWW_RAM.used_mem_perc, 0)}%")
+    (label :text "|")
+    (label :text "CPU:")
+    (label :text "${round(EWW_CPU.avg, 0)}%")
+  ))
+
